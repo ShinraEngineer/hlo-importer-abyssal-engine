@@ -76,4 +76,4 @@ jobs:
               gh release create "${TAG}" "${ZIP}" module.json --repo "${GITHUB_REPOSITORY}" --title "${TAG}" --generate-notes --latest --target "${GITHUB_SHA}"
             fi
           fi
-          gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" --json tagName,name,isLatest,assets --jq '{tag: .tagName, name: .name, latest: .isLatest, assets: [.assets[].name]}'
+          gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" --json tagName,name,assets --jq '{tag: .tagName, name: .name, assets: [.assets[].name]}'
